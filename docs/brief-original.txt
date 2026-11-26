@@ -1,0 +1,90 @@
+Même exercice pour Sentinelle RH : gestion des présences par RFID, QR code et reconnaissance faciale, avec des données en temps réel (Django, OpenCV, Redis). Repères de priorité : 🟢 MVP, 🟡 V2, 🔵 Premium.
+
+1. Pointage multi-méthodes
+🟢 Badge RFID/NFC sur une borne ou un lecteur USB
+🟢 QR code : soit l'employé présente son QR personnel, soit il scanne celui affiché à l'entrée
+🟢 Reconnaissance faciale depuis une caméra ou une tablette
+🟢 Pointage manuel par un responsable, avec un motif obligatoire
+🟡 Pointage mobile avec géolocalisation et périmètre autorisé (commerciaux, chantiers, agents terrain)
+🟡 QR code dynamique qui change toutes les 30 secondes, ce qui empêche le pointage à distance par photo
+🟡 Choix de la méthode d'authentification selon le site (badge + visage, par exemple)
+🔵 Empreinte digitale via des terminaux compatibles (ZKTeco, par exemple)
+🔵 Pointage par WhatsApp ou USSD pour les zones sans smartphone
+2. Anti-fraude
+🟢 Blocage du pointage pour un collègue (badge prêté)
+🟡 Détection du vivant (liveness) : clignement des yeux, mouvement de la tête, pour refuser photos et vidéos
+🟡 Photo prise automatiquement à chaque pointage par badge
+🟡 Détection de la falsification GPS sur mobile
+🟡 Alerte en cas d'anomalie : doubles pointages, pointages impossibles (deux sites en 5 minutes)
+🔵 Score de confiance pour chaque pointage
+3. Tableau de bord en temps réel (Django Channels)
+🟢 Liste de qui est présent maintenant, des absents et des retardataires
+🟢 Flux en direct des pointages
+🟡 Carte des sites avec l'effectif présent sur chacun
+🟡 Notifications instantanées au manager (« X n'est pas arrivé à 8 h 30 »)
+🔵 Écran mural pour l'accueil ou la sécurité
+4. Horaires et plannings
+🟢 Horaires fixes, tolérance de retard, pauses
+🟡 Équipes en rotation (3×8, jour et nuit) : industrie, sécurité, santé
+🟡 Planning glisser-déposer et échanges de poste entre employés
+🟡 Calendrier des jours fériés ivoiriens, y compris les fêtes religieuses à date variable (Tabaski, Ramadan, Maouloud…)
+🔵 Horaires flexibles et télétravail
+5. Temps de travail et heures supplémentaires
+🟢 Calcul automatique des heures travaillées
+🟢 Retards, départs anticipés, absences
+🟡 Heures supplémentaires majorées selon le Code du travail ivoirien (jour, nuit, dimanche, jours fériés), à paramétrer
+🟡 Validation des heures supplémentaires par le manager
+🟡 Feuilles de temps par projet ou par client
+6. Congés et absences
+🟢 Demande de congé en ligne, puis validation hiérarchique
+🟢 Solde de congés calculé automatiquement
+🟡 Types d'absence : maladie avec justificatif, maternité, permission, événement familial
+🟡 Calendrier d'équipe pour repérer les chevauchements
+🔵 Validation à plusieurs niveaux (manager, puis RH, puis direction)
+7. Dossier employé
+🟢 Fiche complète : contrat, poste, service, photo, numéro CNPS
+🟡 Documents numérisés : contrats, CNI, diplômes
+🟡 Alertes de fin de contrat (CDD, période d'essai)
+🔵 Organigramme interactif
+8. Lien avec la paie
+🟡 Export des présences vers la paie (Excel, Sage)
+🟡 Retenues automatiques pour les absences et les retards
+🔵 Module paie complet : SMIG, CNPS, ITS, bulletins
+🔵 Connexion avec un ERP comme OS-IRIS (synergie avec ton projet 13)
+9. Rapports et analyses
+🟢 Rapport journalier, hebdomadaire et mensuel par employé ou par service
+🟢 Export PDF et Excel
+🟡 Taux d'absentéisme, de ponctualité, d'heures supplémentaires
+🟡 Rapport envoyé automatiquement au DG chaque matin (e-mail, WhatsApp)
+🔵 Tendances : employés à risque de démission, jours à forte absence
+10. Espace employé (application ou PWA)
+🟢 Consultation de ses propres pointages et de son solde de congés
+🟡 Pointage depuis le téléphone
+🟡 Contestation d'un pointage, avec le motif
+🔵 Bulletins de paie et annonces internes
+11. Matériel et terrain
+🟢 Mode hors ligne sur les bornes, avec synchronisation au retour du réseau (coupures CIE et Internet)
+🟡 Gestion du parc : statut en ligne ou hors ligne, batterie
+🟡 Application tablette pour transformer un Android bon marché en borne
+🔵 Ouverture de portes et contrôle d'accès aux zones sensibles
+🔵 Gestion des visiteurs : badge temporaire, QR d'invitation
+12. Sécurité et conformité
+🟢 Rôles : super-admin, RH, manager, employé
+🟢 Journal d'audit pour chaque modification de pointage
+🟡 Conformité à la protection des données personnelles : les données biométriques sont sensibles en Côte d'Ivoire et passent par l'ARTCI (déclaration ou autorisation, consentement de l'employé). À vérifier avec un juriste.
+🟡 Stockage des gabarits faciaux chiffrés plutôt que des photos brutes
+🔵 Hébergement des données en local ou dans un cloud au choix du client
+13. Côté SaaS
+🟢 Multi-entreprise et multi-sites
+🟢 Tarification par employé et par mois, payable en Mobile Money
+🟡 Import des employés depuis Excel et enrôlement facial en masse
+🔵 Vente ou location des bornes et badges en complément de l'abonnement
+🔵 API et webhooks pour les autres logiciels
+14. Déclinaisons par secteur
+🔵 Écoles et universités : présence des élèves et des enseignants, SMS aux parents
+🔵 Sécurité privée : rondes des gardiens avec points de contrôle QR ou NFC
+🔵 BTP : pointage sur chantier, journaliers
+🔵 Santé : gardes et astreintes
+🔵 Événementiel : contrôle des entrées
+
+Pour se démarquer, misez sur l'anti-fraude (détection du vivant, QR dynamique), le hors ligne et la conformité ARTCI pour la biométrie. Les deux derniers rassurent les grandes entreprises, et c'est là que se trouve le vrai argument de vente face aux pointeuses chinoises vendues seules. Autre atout : en reliant Sentinelle RH et OS-IRIS, tu peux vendre une suite de gestion complète aux PME.
